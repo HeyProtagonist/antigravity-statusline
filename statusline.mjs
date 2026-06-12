@@ -4,21 +4,21 @@ import { execSync } from "child_process";
 
 let input = "";
 
-// ΓöÇΓöÇ ANSI color helpers ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+// ── ANSI color helpers ────────────────────────────────────────────────────────
 const c = {
     reset: "\x1b[0m",
     bold: "\x1b[1m",
     // 256-color foreground: \x1b[38;5;Nm
-    blue: "\x1b[38;5;117m", // #7dcfff ΓÇô project name
-    purple: "\x1b[38;5;183m", // #bb9af7 ΓÇô branch / tools
-    green: "\x1b[38;5;150m", // #9ece6a ΓÇô diff add / ready state
-    red: "\x1b[38;5;210m", // #f7768e ΓÇô diff del / output tokens
-    yellow: "\x1b[38;5;215m", // #e0af68 ΓÇô model name / thinking
-    cyan: "\x1b[38;5;116m", // #73daca ΓÇô input tokens / working
-    barFill: "\x1b[38;5;111m", // #7aa2f7 ΓÇô context bar fill
-    barMid: "\x1b[38;5;214m", // amber   ΓÇô bar fill when >70%
-    barHot: "\x1b[38;5;203m", // red     ΓÇô bar fill when >90%
-    barEmpty: "\x1b[38;5;238m", // dark gray ΓÇô bar empty
+    blue: "\x1b[38;5;117m", // #7dcfff – project name
+    purple: "\x1b[38;5;183m", // #bb9af7 – branch / tools
+    green: "\x1b[38;5;150m", // #9ece6a – diff add / ready state
+    red: "\x1b[38;5;210m", // #f7768e – diff del / output tokens
+    yellow: "\x1b[38;5;215m", // #e0af68 – model name / thinking
+    cyan: "\x1b[38;5;116m", // #73daca – input tokens / working
+    barFill: "\x1b[38;5;111m", // #7aa2f7 – context bar fill
+    barMid: "\x1b[38;5;214m", // amber   – bar fill when >70%
+    barHot: "\x1b[38;5;203m", // red     – bar fill when >90%
+    barEmpty: "\x1b[38;5;238m", // dark gray – bar empty
     muted: "\x1b[38;5;61m", // separator / punctuation
     dimWhite: "\x1b[38;5;246m", // labels
     stateBg: "\x1b[48;5;235m", // state badge bg
@@ -38,7 +38,7 @@ function spaceBetween(left, right, width = 80, pad = 0) {
     return left + " ".repeat(gap) + right;
 }
 
-// ΓöÇΓöÇ Utility ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+// ── Utility ───────────────────────────────────────────────────────────────────
 function formatCount(number) {
     return new Intl.NumberFormat("en-US", {
         notation: "compact",
@@ -74,27 +74,27 @@ function getGitDiffSummary(repoPath) {
     }
 }
 
-// ΓöÇΓöÇ Context bar ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+// ── Context bar ───────────────────────────────────────────────────────────────
 function buildContextBar(pct) {
     const filled = Math.floor((pct * 20) / 100);
     const barColor = pct > 90 ? c.barHot : pct > 70 ? c.barMid : c.barFill;
     return (
         barColor +
-        "Γú┐".repeat(filled) +
+        "⣿".repeat(filled) +
         c.barEmpty +
-        "Γûæ".repeat(20 - filled) +
+        "░".repeat(20 - filled) +
         c.reset
     );
 }
 
-// ΓöÇΓöÇ Main ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+// ── Main ──────────────────────────────────────────────────────────────────────
 process.stdin.on("data", (chunk) => (input += chunk));
 
 process.stdin.on("end", () => {
     try {
         const data = JSON.parse(input);
 
-        // ΓöÇΓöÇ Extract Antigravity State ΓöÇΓöÇ
+        // ── Extract Antigravity State ──
         const termWidth = data.terminal_width || process.stdout.columns || 80;
         const workspaceRoot = getProjectRoot(
             data.workspace?.current_dir || data.cwd
@@ -135,37 +135,37 @@ process.stdin.on("end", () => {
             : 0;
         const sandboxEnabled = data.sandbox?.enabled ?? false;
 
-        // ΓöÇΓöÇ Formatters ΓöÇΓöÇ
-        const sep = `${c.muted} ΓÅ╜ ${c.reset}`;
-        const dot = `${c.muted} ┬╖ ${c.reset}`;
+        // ── Formatters ──
+        const sep = `${c.muted} ⏽ ${c.reset}`;
+        const dot = `${c.muted} · ${c.reset}`;
 
         // Map AGY state to UI labels
         let stateLabel = "";
         switch (agentState) {
             case "idle":
-                stateLabel = `${c.green}ΓùÅ READY${c.reset}`;
+                stateLabel = `${c.green}● READY${c.reset}`;
                 break;
             case "thinking":
-                stateLabel = `${c.yellow}Γùå THINKING${c.reset}`;
+                stateLabel = `${c.yellow}◆ THINKING${c.reset}`;
                 break;
             case "working":
-                stateLabel = `${c.cyan}ΓÜÖ WORKING${c.reset}`;
+                stateLabel = `${c.cyan}⚙ WORKING${c.reset}`;
                 break;
             case "tool_use":
-                stateLabel = `${c.purple}≡ƒöº TOOL${c.reset}`;
+                stateLabel = `${c.purple}🔧 TOOL${c.reset}`;
                 break;
             default:
-                stateLabel = `${c.dimWhite}ΓÅ│ INIT${c.reset}`;
+                stateLabel = `${c.dimWhite}⏳ INIT${c.reset}`;
         }
 
         const currentStats = [
-            `${c.red}Γû╝ ${currentInputTokens}${c.reset}`,
-            `${c.green}Γû▓ ${currentOutputTokens}${c.reset}`,
+            `${c.red}▼ ${currentInputTokens}${c.reset}`,
+            `${c.green}▲ ${currentOutputTokens}${c.reset}`,
             `${c.yellow}\udb80\uddba ${cacheCreation}${c.reset}`,
             `${c.green}\udb86\udd1f ${cacheRead}${c.reset}`,
         ];
 
-        // ΓöÇΓöÇ Row 1 ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+        // ── Row 1 ────────────────────────────────────────────────────────────────
         const diffStr =
             diff.added > 0 || diff.deleted > 0
                 ? `${c.green}+${diff.added}${c.reset} ${c.red}-${diff.deleted}${c.reset}`
@@ -178,37 +178,37 @@ process.stdin.on("end", () => {
             .filter(Boolean)
             .join(sep);
 
-        const r1right = [diffStr, `${c.purple}εéá ${branchName}${c.reset}`]
+        const r1right = [diffStr, `${c.purple} ${branchName}${c.reset}`]
             .filter(Boolean)
             .join(sep);
 
-        // ΓöÇΓöÇ Row 2 ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+        // ── Row 2 ────────────────────────────────────────────────────────────────
         const r2left = [
             `${c.yellow}${model}${c.reset}`,
             `${buildContextBar(contextPct)} ${c.barFill}${contextPct}%${c.reset}`,
         ].join(sep);
 
         const r2right = [
-            `${c.cyan}Γû╝ ${totalInputTokens}${c.reset} ${c.red}Γû▓ ${totalOutputTokens}${c.reset}`,
+            `${c.cyan}▼ ${totalInputTokens}${c.reset} ${c.red}▲ ${totalOutputTokens}${c.reset}`,
             sandboxEnabled
                 ? `${c.green}Sandbox: ON${c.reset}`
                 : `${c.dimWhite}Sandbox: OFF${c.reset}`,
         ].join(sep);
 
-        // ΓöÇΓöÇ Row 3 (Current / AGY Details) ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+        // ── Row 3 (Current / AGY Details) ────────────────────────────────────────
         const r3left = `${c.yellow}Current:${c.reset} ${currentStats.join(sep)}`;
         const r3right = [
             `${c.dimWhite}Tasks: ${c.bold}${c.blue}${tasksCount}${c.reset}`,
             `${c.dimWhite}Artifacts: ${c.bold}${c.blue}${artifactsCount}${c.reset}`,
         ].join(sep);
 
-        // ΓöÇΓöÇ Render ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+        // ── Render ───────────────────────────────────────────────────────────────
         console.log(spaceBetween(r1left, r1right, termWidth));
-        console.log(c.muted + "ΓöÇ".repeat(termWidth) + c.reset);
+        console.log(c.muted + "─".repeat(termWidth) + c.reset);
         console.log(spaceBetween(r2left, r2right, termWidth));
-        console.log(c.muted + "ΓöÇ".repeat(termWidth) + c.reset);
+        console.log(c.muted + "─".repeat(termWidth) + c.reset);
         console.log(spaceBetween(r3left, r3right, termWidth, -1));
-        console.log(c.muted + "ΓöÇ".repeat(termWidth) + c.reset);
+        console.log(c.muted + "─".repeat(termWidth) + c.reset);
     } catch (err) {
         // Fallback so TUI doesn't explode if parsing fails
         console.log(`${c.red}Error rendering status line${c.reset}`);
